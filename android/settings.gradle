@@ -8,3 +8,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = 'FreedomMacro'
 include ':app'
+include ':simulador'   // juego de mentira para probar la macro en un emulador

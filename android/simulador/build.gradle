@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.freedommacro.simulador'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.roblox.client'   // la macro abre y cierra este paquete; no instalar donde esté Roblox
+        minSdk 26
+        targetSdk 33
+        versionCode 1
+        versionName 'simulador'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

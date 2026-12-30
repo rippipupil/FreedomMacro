@@ -13,6 +13,8 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
+import app.freedommacro.core.Away;
+
 /** Arranca el ayudante con root y habla con él por su entrada y salida estándar. */
 public final class HelperClient {
     private static final String END = "\0fin";
@@ -20,6 +22,7 @@ public final class HelperClient {
     private final Process process;
     private final OutputStream in;
     private final BlockingQueue<String> lines = new LinkedBlockingQueue<>();
+    private long count;
     private volatile String lastError = "";
 
     private HelperClient(Process process) {
@@ -55,9 +58,14 @@ public final class HelperClient {
 
     /** Envía una orden y devuelve lo que sigue a «ok». Si el ayudante responde «err», lanza ese error. */
     public synchronized String ask(String command) throws IOException {
-        write(command);
-        String r = read(20);
+        String tag = ++count + " ";
+        write(tag + command);
+        // Las respuestas van numeradas: si una orden anterior se abandonó a medias, la suya se descarta aquí
+        String r;
+        do r = read(20); while (!r.startsWith(tag));
+        r = r.substring(tag.length());
         if (r.startsWith("ok")) return r.substring(2).trim();
+        if (r.equals(HelperMain.AWAY)) throw new Away();
         throw new IOException(r.startsWith("err ") ? r.substring(4) : r);
     }
 
@@ -70,7 +78,7 @@ public final class HelperClient {
         String r;
         try { r = lines.poll(seconds, TimeUnit.SECONDS); }
         catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new IOException("interrumpido"); }
-        if (r == null) { stop(); throw new IOException("no respondió en " + seconds + " s"); }   // una respuesta tardía descolocaría las siguientes
+        if (r == null) { stop(); throw new IOException("no respondió en " + seconds + " s"); }
         if (r.equals(END)) { lines.add(END); throw new IOException("el ayudante se cerró"); }
         return r;
     }

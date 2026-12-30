@@ -9,17 +9,41 @@ Automatiza tu cuenta: úsala bajo tu responsabilidad y revisa las normas de Robl
 | Versión | Contenido | Estado |
 |---|---|---|
 | 0.1 | Averiguar qué forma de enviar teclado y ratón funciona en el dispositivo | Falta probarla en UgPhone |
-| Después | Lectura de pantalla, ir al campo, sprinklers, patrones, conversión, Wealth Clock, macetas y néctar (colmena azul) | Pendiente |
+| 0.2 | Farmear con patrones y sprinklers, convertir, Wealth Clock y otras recogidas, macetas y néctar, barra rápida, reconexión | Probada solo con un juego simulado |
+| Después | Detectar Haste y globo, tokens, bichos, más colmenas; versión de PC | Pendiente |
 
-## Las tres formas que prueba la 0.1
+**La 0.2 todavía no se ha probado en Roblox de verdad.** Los tiempos y la lectura de la pantalla pueden necesitar ajustes.
 
-Todas necesitan root.
+## Primer uso
+
+1. Instala la app y pulsa la prueba de teclado. Acepta el permiso de root.
+2. En Ajustes, pon tu velocidad sin Haste, el campo, el patrón y las teclas de la barra rápida.
+3. Entra en Bee Swarm, reclama tu colmena y abre el panel flotante.
+4. **Teclas**: prueba las tres formas y quédate con una que mueva al personaje.
+5. **Rutas → Colmena**: gira la cámara hasta tener la colmena a la espalda y guarda.
+6. **Rutas → Grabar**: el personaje reaparece y tú lo llevas con los botones hasta el centro del campo. Haz lo mismo con cada sitio que quieras recoger, sin pulsar E al final.
+7. **Probar** repite la ruta. Si llega bien, pulsa **Empezar**.
+
+La ruta «Entrada → colmena» es la que usa si se desconecta: va desde donde apareces al entrar hasta una colmena libre.
+
+Si cambia tu velocidad, hay que volver a grabar las rutas.
+
+## Cómo funciona
+
+Cada vuelta empieza en la colmena: reaparece, corrige la cámara, convierte y hace una sola tarea (cosechar, recoger, plantar o farmear). Así un error de posición nunca se arrastra a la siguiente.
+
+- Lee la mochila por la barra «Pollen» y sabe que ha llegado a un sitio por el aviso azul de acción.
+- Solo pulsa teclas si Roblox está delante. Si cambias de app se queda en pausa hasta 3 minutos; si el juego se cierra, lo vuelve a abrir.
+- Si la imagen se congela, desaparece la barra o no encuentra la colmena, vuelve a entrar en el juego.
+- Para plantar elige el campo cuyo néctar vaya más corto respecto a tu objetivo. El néctar es un cálculo, no lo lee de la pantalla.
+
+Las tres formas de enviar teclas necesitan root:
 
 - **uhid**: un teclado y ratón USB simulados con `/dev/uhid`.
 - **uinput**: un teclado y ratón creados con `/dev/uinput`.
 - **inject**: eventos inyectados por Android, sin crear ningún dispositivo.
 
-La app arranca un proceso con root que solo recibe órdenes por su entrada estándar, sin abrir puertos. Si la app se cierra, ese proceso suelta todas las teclas.
+La app arranca procesos con root que solo reciben órdenes por su entrada estándar, sin abrir puertos. Si la app se cierra, sueltan todas las teclas.
 
 ## Compilar
 
@@ -29,5 +53,7 @@ Hace falta JDK 17 o superior, Gradle 8.9 o superior y el SDK de Android con la p
 cd android
 gradle assembleDebug testDebugUnitTest
 ```
+
+`android/simulador` es un juego de mentira para probar la macro en un emulador. Usa el mismo identificador que Roblox, así que no lo instales en un dispositivo que lo tenga.
 
 La investigación sobre el juego y otras macros está en [investigacion-bee-swarm](investigacion-bee-swarm/bee-swarm-y-macros.md).

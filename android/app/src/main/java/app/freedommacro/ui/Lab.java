@@ -4,14 +4,21 @@ import android.content.Context;
 import android.hardware.input.InputManager;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.InputDevice;
 
+import java.io.File;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayDeque;
+import java.util.Date;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import app.freedommacro.core.Config;
 import app.freedommacro.helper.HelperClient;
 
 /** Lo que comparten la pantalla y el panel flotante: el ayudante, el informe y un único hilo de trabajo. */
@@ -23,7 +30,21 @@ final class Lab {
     private static final Map<String, String> report = new LinkedHashMap<>();
     private static HelperClient helper;
 
+    private static final ArrayDeque<String> log = new ArrayDeque<>();
+    private static Config config;
+
     private Lab() { }
+
+    static synchronized Config config(Context c) {
+        if (config == null) config = new Config(new File(c.getFilesDir(), "ajustes.properties"));
+        return config;
+    }
+
+    static void log(String text) {
+        Log.i("FreedomMacro", text);
+        String line = new SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new Date()) + " " + text;
+        synchronized (log) { log.add(line); while (log.size() > 80) log.poll(); }
+    }
 
     static synchronized HelperClient helper(Context c) throws IOException {
         if (helper == null || !helper.alive()) helper = HelperClient.start(c.getApplicationContext());
@@ -37,6 +58,7 @@ final class Lab {
     static String report() {
         StringBuilder b = new StringBuilder();
         synchronized (report) { for (Map.Entry<String, String> e : report.entrySet()) b.append(e.getKey()).append(": ").append(e.getValue()).append('\n'); }
+        synchronized (log) { if (!log.isEmpty()) b.append("\nRegistro\n"); for (String l : log) b.append(l).append('\n'); }
         return b.toString().trim();
     }
 

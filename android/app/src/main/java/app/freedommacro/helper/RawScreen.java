@@ -22,6 +22,12 @@ public final class RawScreen {
         this.data = data;
     }
 
+    /** Color 0xRRGGBB. */
+    public int rgb(int x, int y) {
+        int i = offset + (y * width + x) * 4;
+        return (data[i] & 255) << 16 | (data[i + 1] & 255) << 8 | (data[i + 2] & 255);
+    }
+
     /** Porcentaje de puntos que cambian entre dos capturas, mirando el 60 % central (sin botones ni barras). */
     public int changedPercent(RawScreen other) {
         if (other.width != width || other.height != height) return 100;
