@@ -45,7 +45,7 @@ public class ScreensTest {
                 dialogs++;
             }
         }
-        assertEquals(Pickup.values().length, switches);
+        assertEquals(Pickup.values().length + 1, switches);   // y «siempre andando»
         assertTrue("solo " + dialogs, dialogs > 25);
         for (Pickup p : Pickup.values()) assertTrue(Lab.config(a).on("recoger." + p));
     }

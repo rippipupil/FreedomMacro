@@ -30,7 +30,9 @@ public final class Engine implements Runnable {
     private final Clock clock;
     private final Listener out;
     private final Walker walk;
+    private final Guide guide;
     private final Planters planters;
+    private int cannonMisses;
     private boolean hudWorks, promptWorks;   // si este dispositivo ha permitido leerlos alguna vez
     private long movedAt, hudAt;
 
@@ -41,6 +43,7 @@ public final class Engine implements Runnable {
         this.clock = clock;
         this.out = out;
         walk = new Walker(hands, clock, c.speed());
+        guide = new Guide(hands, eyes, clock, c.speed());
         planters = new Planters(c);
     }
 
@@ -48,7 +51,9 @@ public final class Engine implements Runnable {
     public static String missing(Config c) {
         // Sin la vista no se puede corregir la cámara al reaparecer, y las rutas saldrían torcidas
         if (c.get("vista", "").isEmpty()) return "Guarda primero la vista de la colmena, en Rutas";
-        return c.route(c.field().route()) == null ? "Graba primero la ruta a " + c.field().label : null;
+        if (c.route(c.field().route()) != null) return null;
+        if (c.slot() == 0) return "Pon el número de tu colmena en los ajustes";
+        return c.bees() < c.field().bees ? c.field().label + " pide " + c.field().bees + " abejas" : null;
     }
 
     @Override public void run() {
@@ -107,9 +112,12 @@ public final class Engine implements Runnable {
     public String rehearse(String route, boolean play) {
         try {
             hands.releaseAll();
-            if (!"reclamar".equals(route)) { zoomOut(); home(); }
-            Route r = c.route(route);
-            if (play && r != null) { out.status("Probando la ruta"); walk.play(r); }
+            boolean claim = "reclamar".equals(route);
+            if (!claim) { zoomOut(); home(); }
+            if (!play) return null;
+            if (c.route(route) == null && c.slot() == 0) return "Pon el número de tu colmena en los ajustes";
+            out.status("Probando la ruta");
+            if (claim) claim(); else if (!travel(route)) return "No hay forma de llegar";
             return null;
         } catch (Lost | IOException e) { return "Fallo: " + e.getMessage();
         } catch (InterruptedException e) { return "Cancelado";
@@ -136,13 +144,7 @@ public final class Engine implements Runnable {
     private void home() throws Lost, IOException, InterruptedException {
         for (int attempt = 1; attempt <= 5; attempt++) {
             out.status("Volviendo a la colmena");
-            hands.releaseAll();
-            walk.tap(Key.ESC, 80);
-            clock.sleep(400);
-            walk.tap(Key.R, 80);
-            clock.sleep(400);
-            walk.tap(Key.ENTER, 80);
-            clock.sleep(RESPAWN_MS);
+            respawn();
             Look l = look();
             if (l.prompt) { align(); return; }
             if (!promptWorks && attempt == 2) {
@@ -152,6 +154,39 @@ public final class Engine implements Runnable {
             }
         }
         throw new Lost("No encuentro la colmena");
+    }
+
+    private void respawn() throws IOException, InterruptedException {
+        hands.releaseAll();
+        walk.tap(Key.ESC, 80);
+        clock.sleep(400);
+        walk.tap(Key.R, 80);
+        clock.sleep(400);
+        walk.tap(Key.ENTER, 80);
+        clock.sleep(RESPAWN_MS);
+    }
+
+    /** Va de la colmena a un sitio por la ruta grabada o, si no hay, por la de Natro. Falso si no hay forma de ir. */
+    private boolean travel(String name) throws Lost, IOException, InterruptedException {
+        Route own = c.route(name);
+        if (own != null) { walk.play(own); return true; }
+        // Sin poder leer avisos no se encuentra el cañón. Tras fallar dos veces ya no se intenta más
+        boolean cannon = c.cannon() && promptWorks && cannonMisses < 2;
+        List<Natro.Step> steps = Natro.get(name, cannon);
+        if (steps == null || c.slot() == 0) return false;
+        walk.restart();
+        try {
+            guide.fromHive(steps, c.slot());
+            if (steps == Natro.get(name, true)) cannonMisses = 0;
+            return true;
+        } catch (Guide.NoCannon e) {
+            out.log(++cannonMisses < 2 ? "No encuentro el cañón; voy andando" : "No encuentro el cañón; desde ahora voy siempre andando");
+        }
+        steps = Natro.get(name, false);
+        if (steps == null) return false;
+        home();
+        try { guide.fromHive(steps, c.slot()); } catch (Guide.NoCannon e) { throw new IllegalStateException(e); }
+        return true;
     }
 
     private void zoomOut() throws IOException, InterruptedException { walk.tap(Key.O, 1_800); }
@@ -211,11 +246,10 @@ public final class Engine implements Runnable {
 
     private void gather() throws Lost, IOException, InterruptedException {
         Field f = c.field();
-        Route r = c.route(f.route());
-        if (r == null) throw new IOException("falta la ruta a " + f.label);
+        boolean own = c.route(f.route()) != null;
         out.status("Yendo a " + f.label);
-        walk.play(r);
-        double fx = f.width * Field.FLOWER / 2 * 0.45, fy = f.height * Field.FLOWER / 2 * 0.45;
+        if (!travel(f.route())) throw new Lost("No hay forma de llegar a " + f.label);
+        double fx = (own ? f.width * Field.FLOWER : f.across()) / 2 * 0.45, fy = (own ? f.height * Field.FLOWER : f.ahead()) / 2 * 0.45;
         walk.go(c.spot().x * fx, c.spot().y * fy);
         placeSprinklers();
         List<Step> steps = c.pattern().steps(c.span(), c.gap());
@@ -266,13 +300,17 @@ public final class Engine implements Runnable {
     // ---- Recoger y macetas
 
     private boolean due(Pickup p, long now) {
-        return c.on("recoger." + p) && c.route(p.route()) != null && now >= c.time("recoger." + p + ".espera")
+        return c.on("recoger." + p) && c.reachable(p.route()) && now >= c.time("recoger." + p + ".espera")
                 && now >= c.time("recoger." + p + ".hecho") + p.minutes * 60_000L + 20_000;
     }
 
-    private void pickup(Pickup p) throws IOException, InterruptedException {
+    private void pickup(Pickup p) throws Lost, IOException, InterruptedException {
         out.status("Yendo a " + p.label);
-        walk.play(c.route(p.route()));
+        if (!travel(p.route())) {
+            out.log("No puedo llegar a " + p.label + "; lo reintento en 1 hora");
+            c.set("recoger." + p + ".espera", clock.now() + 3_600_000);
+            return;
+        }
         clock.sleep(700);
         long now = clock.now();
         if (!look().prompt && promptWorks) {
@@ -286,12 +324,14 @@ public final class Engine implements Runnable {
         out.log("Usado: " + p.label);
     }
 
-    private void harvest(int slot) throws IOException, InterruptedException {
+    private void harvest(int slot) throws Lost, IOException, InterruptedException {
         Field f = planters.planted(slot);
-        Route r = c.route(f.route());
-        if (r == null) { out.log("Falta la ruta a " + f.label + " para cosechar"); planters.postponeHarvest(slot, clock.now() + 3_600_000); return; }
         out.status("Cosechando en " + f.label);
-        walk.play(r);
+        if (!travel(planters.routeTo(slot))) {
+            out.log("No puedo llegar a la maceta de " + f.label + "; lo reintento en 1 hora");
+            planters.postponeHarvest(slot, clock.now() + 3_600_000);
+            return;
+        }
         clock.sleep(700);
         if (!look().prompt && promptWorks) {
             out.log("No veo la maceta de " + f.label + "; lo reintento en 20 min");
@@ -310,12 +350,16 @@ public final class Engine implements Runnable {
         for (Step s : Pattern.CUADRADOS.steps(28, 7)) walk.step(s);   // recoge lo que suelta
     }
 
-    private boolean plant(int slot) throws IOException, InterruptedException {
+    private boolean plant(int slot) throws Lost, IOException, InterruptedException {
         PlanterType t = planters.type(slot);
         Field f = planters.choose(t, clock.now());
         if (f == null) { planters.postponePlanting(slot, clock.now() + 1_800_000); return false; }
         out.status("Plantando " + t.label + " en " + f.label);
-        walk.play(c.route(f.route()));
+        if (!travel(c.planterRoute(f))) {
+            out.log("No puedo llegar a " + f.label + " para plantar");
+            planters.postponePlanting(slot, clock.now() + 1_800_000);
+            return true;
+        }
         clock.sleep(500);
         walk.tap(NUMBERS[planters.key(slot) - 1], 100);
         clock.sleep(1_500);
@@ -348,7 +392,7 @@ public final class Engine implements Runnable {
         if (now - hudAt > FROZEN_MS) throw new Lost("La barra de polen ha desaparecido");
     }
 
-    private void rejoin() throws IOException, InterruptedException {
+    private void rejoin() throws Lost, IOException, InterruptedException {
         out.status("Entrando en el juego");
         hands.releaseAll();
         hands.join(c.link());
@@ -357,10 +401,33 @@ public final class Engine implements Runnable {
         else clock.sleep(90_000);
         clock.sleep(8_000);
         zoomOut();
-        Route claim = c.route("reclamar");
-        if (claim == null) { out.log("Sin la ruta de reclamar colmena solo puedo seguir si ya la tienes"); return; }
         out.status("Reclamando la colmena");
-        walk.play(claim);
+        claim();
+    }
+
+    /** Desde la entrada. Con las rutas de Natro prueba primero la colmena de siempre y luego las demás, por si está ocupada. */
+    private void claim() throws Lost, IOException, InterruptedException {
+        Route own = c.route("reclamar");
+        if (own != null) { walk.play(own); press(); return; }
+        if (c.slot() == 0) { out.log("Sin el número de colmena solo puedo seguir si ya la tienes"); return; }
+        int first = c.slot();
+        // Las rutas parten mirando hacia las colmenas, pero al entrar la cámara puede estar al revés: cada colmena se prueba de las dos formas
+        for (int i = 0; i < 12; i++) {
+            int slot = (first - 1 + i / 2) % 6 + 1;
+            if (i > 0) respawn();
+            try { guide.fromSpawn(Natro.get("hueco." + slot, false), slot, i % 2 == 1); } catch (Guide.NoCannon e) { throw new IllegalStateException(e); }
+            clock.sleep(700);
+            boolean here = look().prompt;
+            if (promptWorks && !here) continue;
+            press();
+            if (!here && i == 0) continue;   // sin poder leer avisos: pulsa en los dos sitios
+            if (slot != first) { out.log("Colmena " + first + " ocupada: ahora uso la " + slot); c.set("hueco", slot); }
+            return;
+        }
+        throw new Lost("No encuentro ninguna colmena libre");
+    }
+
+    private void press() throws IOException, InterruptedException {
         walk.tap(Key.E, 120);
         clock.sleep(3_000);
     }

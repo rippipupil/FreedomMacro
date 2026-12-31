@@ -157,7 +157,8 @@ public final class OverlayService extends Service {
         routeIndex = Math.floorMod(routeIndex, all.size());
         String id = all.get(routeIndex).getKey();
         Route saved = config.route(id);
-        String title = all.get(routeIndex).getValue() + "\n" + (saved == null ? "Sin grabar" : "Grabada · " + saved.millis() / 1000 + " s");
+        boolean ready = config.reachable(id);
+        String title = all.get(routeIndex).getValue() + "\n" + (saved != null ? "Grabada por ti · " + saved.millis() / 1000 + " s" : ready ? "Ruta de Natro" : config.slot() == 0 ? "Pon tu número de colmena en los ajustes" : "Pide 25 abejas y el cañón");
         if (text == null && id.equals("reclamar")) text = "Empieza justo al entrar en el servidor, sin moverte antes";
         message.setText(text == null ? title : title + "\n" + text);
         body.removeAllViews();
@@ -166,10 +167,11 @@ public final class OverlayService extends Service {
         add(r, "›", false, v -> { routeIndex++; routes(null); });
         add(r, "Salir", false, v -> { stopRunning(); home("FreedomMacro"); });
         r = row();
-        add(r, "Grabar", true, v -> rehearse(id, false, () -> record(id)));
-        if (saved != null) add(r, "Probar", false, v -> rehearse(id, true, () -> routes("¿Ha llegado bien?")));
+        add(r, "Grabar", !ready, v -> rehearse(id, false, () -> record(id)));
+        if (ready) add(r, "Probar", true, v -> rehearse(id, true, () -> routes("¿Ha llegado bien?")));
         r = row();
         add(r, "Colmena", false, v -> rehearse("", false, this::saveView));
+        if (saved != null) add(r, "Borrar", false, v -> { config.route(id, null); routes("Borrada"); });
     }
 
     private void rehearse(String id, boolean play, Runnable then) {

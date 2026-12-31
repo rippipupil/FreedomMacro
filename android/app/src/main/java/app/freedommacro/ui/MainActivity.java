@@ -64,7 +64,7 @@ public final class MainActivity extends Activity {
         status = Style.text(this, "", 14, Style.HONEY, false);
         one.addView(status, Style.below(this, 8));
 
-        LinearLayout two = card(page, "2. Abrir el juego", "En el panel flotante: «Teclas» comprueba qué forma mueve al personaje, «Rutas» graba los caminos y «Empezar» pone la macro en marcha.");
+        LinearLayout two = card(page, "2. Abrir el juego", "En el panel flotante: «Teclas» comprueba qué forma mueve al personaje, «Rutas» guarda la vista de la colmena y prueba los caminos, y «Empezar» pone la macro en marcha.");
         roblox = Style.button(this, "Abrir Roblox con el panel", true, v -> openRoblox());
         two.addView(roblox, Style.below(this, 12));
 
@@ -106,7 +106,7 @@ public final class MainActivity extends Activity {
     // ---- Ajustes
 
     private void settings(LinearLayout page) {
-        LinearLayout f = card(page, "Farmear", "La ruta de cada campo termina en su centro; la posición se cuenta desde ahí.");
+        LinearLayout f = card(page, "Farmear", "Las rutas de los campos ya vienen puestas (son las de Natro Macro). La posición se cuenta desde el centro.");
         choice(f, "Campo", "campo", Field.values(), x -> x.label, c.field());
         choice(f, "Patrón", "patron", Pattern.values(), x -> x.label, c.pattern());
         number(f, "Tamaño del patrón", "tamano", "studs", c::span);
@@ -117,17 +117,21 @@ public final class MainActivity extends Activity {
         number(f, "Sprinklers", "sprinklers", "(0 a 4)", c::sprinklers);
         number(f, "Tecla del sprinkler", "sprinkler.tecla", "", c::sprinklerKey);
 
-        LinearLayout h = card(page, "Personaje y colmena", "La velocidad es la que marca el juego sin Haste. Si la cambias, vuelve a grabar las rutas.");
-        number(h, "Velocidad", "velocidad", "", c::speed);
+        LinearLayout h = card(page, "Personaje y colmena", "Las rutas se calculan con estos datos: ponlos bien antes de empezar. La velocidad es la que marca el juego sin Haste.");
+        List<String> hives = new ArrayList<>(List.of("1 · la más cercana al cañón rojo", "2", "3", "4", "5", "6 · la más lejana"));
+        line(h, "Número de colmena", () -> c.slot() == 0 ? "Sin elegir" : "" + c.slot(), () -> pick("Número de colmena", hives, List.of("1", "2", "3", "4", "5", "6"), "hueco"));
+        number(h, "Abejas", "abejas", "", c::bees);
+        line(h, "Velocidad", () -> speed(), () -> ask("Velocidad", speed(), InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL, null, s -> { if (!s.isEmpty()) c.set("velocidad", s); }));
+        toggle(h, "Ir siempre andando, sin cañón", "andando");
         number(h, "Convertir como mucho", "convertir.max", "min", c::convertMinutes);
         number(h, "Convertir si no veo la mochila", "convertir.ciego", "s", c::convertBlindSeconds);
         number(h, "Espera para el globo", "globo", "s", c::balloonSeconds);
         text(h, "Servidor privado", "servidor", "Enlace de Roblox (vacío: servidor público)");
 
-        LinearLayout p = card(page, "Recoger", "Cada una necesita su ruta grabada, sin pulsar E al final.");
+        LinearLayout p = card(page, "Recoger", "Las rutas ya vienen puestas. Si grabas la tuya, no pulses E al final.");
         for (Pickup x : Pickup.values()) toggle(p, x.label + " · " + (x.minutes < 60 ? x.minutes + " min" : x.minutes / 60 + " h"), "recoger." + x);
 
-        LinearLayout m = card(page, "Macetas y néctar", "Pon cada maceta en la barra rápida. La macro elige el campo entre los que tengan ruta, según el néctar que falte.");
+        LinearLayout m = card(page, "Macetas y néctar", "Pon cada maceta en la barra rápida. La macro elige el campo entre los que permiten tus abejas, según el néctar que falte.");
         for (int i = 0; i < Planters.SLOTS; i++) {
             int slot = i;
             Planters pl = new Planters(c);
@@ -151,7 +155,7 @@ public final class MainActivity extends Activity {
         LinearLayout b = card(page, "Barra rápida mientras farmea", "Usa el objeto cada tantos segundos. 0 lo apaga. No pongas aquí el sprinkler ni las macetas.");
         for (int i = 1; i <= 7; i++) { int n = i; number(b, "Hueco " + i, "barra." + i, "s", () -> c.num("barra." + n, 0)); }
 
-        LinearLayout r = card(page, "Copia de las rutas", "Guárdalas en un sitio seguro: al desinstalar la app se borran.");
+        LinearLayout r = card(page, "Copia de tus rutas grabadas", "Guárdalas en un sitio seguro: al desinstalar la app se borran.");
         r.addView(Style.button(this, "Copiar rutas", false, v -> clip("Rutas FreedomMacro", Routes.export(c))), Style.below(this, 12));
         r.addView(Style.button(this, "Pegar rutas", false, v -> {
             ClipData d = getSystemService(ClipboardManager.class).getPrimaryClip();
@@ -174,6 +178,8 @@ public final class MainActivity extends Activity {
         card.addView(r);
         rows.add(() -> v.setText(value.get()));
     }
+
+    private String speed() { return c.speed() % 1 == 0 ? "" + (int) c.speed() : "" + c.speed(); }
 
     private void updateRows() { for (Runnable r : rows) r.run(); }
 

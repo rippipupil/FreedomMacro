@@ -55,9 +55,22 @@ public final class Config {
 
     public void route(String name, Route r) { set("ruta." + name, r); }
 
+    /** Si se puede ir: por una ruta grabada o por una de Natro. La grabada manda. */
+    public boolean reachable(String name) { return route(name) != null || slot() > 0 && ("reclamar".equals(name) || Natro.has(name, cannon())); }
+
+    /** Al campo para plantar: si hay ruta grabada, esa; si no, la de Natro para macetas, que deja libre el centro. */
+    public String planterRoute(Field f) { return route(f.route()) != null ? f.route() : "maceta." + f; }
+
     // Ajustes con su valor inicial, pensados para una colmena azul
     public String method() { return get("metodo", "uhid"); }
-    public int speed() { return Math.max(10, Math.min(100, num("velocidad", 28))); }
+    public double speed() {
+        try { double v = Double.parseDouble(get("velocidad", "28").replace(',', '.')); return v >= 10 && v <= 100 ? v : 28; } catch (NumberFormatException e) { return 28; }
+    }
+    /** Hueco de la colmena, de 1 (junto al cañón) a 6, o 0 si no se ha dicho. */
+    public int slot() { int n = num("hueco", 0); return n >= 1 && n <= 6 ? n : 0; }
+    public int bees() { return Math.max(1, Math.min(50, num("abejas", 25))); }
+    /** El cañón rojo solo deja pasar con 25 abejas. */
+    public boolean cannon() { return bees() >= 25 && !on("andando"); }
     public Field field() { return pick("campo", Field.PINE_TREE); }
     public Pattern pattern() { return pick("patron", Pattern.SERPIENTE); }
     public int span() { return Math.max(8, Math.min(100, num("tamano", 40))); }

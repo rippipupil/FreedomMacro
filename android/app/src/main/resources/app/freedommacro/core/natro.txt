@@ -1,0 +1,138 @@
+# Rutas de Natro Macro. Copyright © Natro Team (https://github.com/NatroTeam). Licencia GPL-3.0 o posterior; ver LICENSE.
+# Modificadas: traducidas de AutoHotkey por herramientas/natro_rutas.py desde https://github.com/NatroTeam/NatroMacroDev 1cda661c76613eb409b3157f554b632083529780.
+# No editar a mano.
+#
+# nombre variante pasos. Variante: c = con cañón o 25 abejas, a = andando.
+# Pasos: +T pulsa, -T suelta, T*n toca n veces, sN espera N ms, aN anda N casillas (4 studs) con lo que esté pulsado; «h» es el
+# hueco de la colmena. «rampa» y «canon» son los trayectos comunes. Todas empiezan en la colmena, mirando hacia ella.
+# gtf-pinetree.ahk; path 230630 noobyguy
+campo.PINE_TREE c rampa canon +E s100 -E +D +S s925 SPACE*2 s4500 -S s500 -D SPACE*1 COMMA*4 s2000
+campo.PINE_TREE a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +D a3.75 -D +W a38 -W +A +W a33 -A -W
+# gtf-blueflower.ahk
+campo.BLUE_FLOWER c rampa canon +E s100 -E +A s675 SPACE*2 s2000 -A s1250 SPACE*1 COMMA*2 s1000
+campo.BLUE_FLOWER a rampa +S +A a86.875 -S -A +A a28 -A COMMA*2
+# gtf-bamboo.ahk; walk path 230212 zaappiix - adjusted line 9 and line 13 delays; cannon path 230630 nooby - updated line 7 and 8
+campo.BAMBOO c rampa canon +E s100 -E +A s1250 SPACE*2 s1000 -A s1200 SPACE*1 COMMA*2 s2000
+campo.BAMBOO a rampa +S +A a67.5 -S -A PERIOD*4 +W a23.5 -W +W +D a31.5 -W -D +D a10 -D PERIOD*2
+# gtf-stump.ahk; path 230630 noobyguy
+campo.STUMP c rampa canon +E s100 -E +A s1850 SPACE*2 s2750 -A COMMA*2 +W +A s900 -A s1650 -W SPACE*1 s1000
+campo.STUMP a rampa +S +A a67.5 -S -A PERIOD*4 +W a30 -W +W +D a20 -W -D PERIOD*2 +W a43.5 -W +D a18 -D +W a6 -W COMMA*2 +W a43 -W +W +D a30 -W -D +D a24 -D +S a10 -S PERIOD*2
+# gtf-sunflower.ahk; path 230212 zaappiix
+campo.SUNFLOWER a rampa +S a9 -S +S +D a6.75 -S -D PERIOD*2 +D a29 -D
+# gtf-dandelion.ahk
+campo.DANDELION a rampa +S +A a39 -S -A +A a14 -A COMMA*2
+# gtf-mushroom.ahk
+campo.MUSHROOM a rampa +S +A a36 -S -A PERIOD*4 +W a31.5 -W
+# gtf-clover.ahk; path 230212 zaappiix; path 230630 noobyguy - changed line 6, 7, 8; path 250927 dully176 - calibrated cannon path; edited by Lorddrak
+campo.CLOVER c rampa canon COMMA*1 +E +W s100 -E s1100 SPACE*2 -W s3767 SPACE*1 PERIOD*1 s1500
+campo.CLOVER a rampa +S +A a44.75 -S -A +A a52.5 -A +S +D a2.8 -S -D +S a7.7 -S +A a20.5 -A +W a5.5 -W
+# gtf-strawberry.ahk; path 230630 noobyguy adjusted line 7
+campo.STRAWBERRY c rampa canon +E s100 -E +D +S s700 SPACE*2 s1700 -D -S SPACE*1 PERIOD*2 s2000
+campo.STRAWBERRY a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +W +A a7 -W -A +A a33.25 -A +W +A a6.75 -W -A COMMA*2
+# gtf-spider.ahk; path 230630 noobyguy adjusted line 7; path 250927 dully176 - calibrated cannon path
+campo.SPIDER c rampa canon +E +S s100 -E s1075 SPACE*2 -S s300 SPACE*1 PERIOD*4 s2000
+campo.SPIDER a rampa +S +A a67.5 -S -A PERIOD*4 +W a31.5 -W +A +W a13 -A -W
+# gtf-pineapple.ahk; path 230630 noobyguy
+campo.PINEAPPLE c rampa canon +E s100 -E +A s1850 SPACE*2 s2750 -A +S s1150 -S SPACE*1 PERIOD*4 s2000
+campo.PINEAPPLE a rampa +S +A a67.5 -S -A PERIOD*4 +W a30 -W +W +D a20 -W -D PERIOD*2 +W a43.5 -W +D a18 -D +W a6 -W COMMA*2 +W a65.5 -W +D a1.5 -D
+# gtf-cactus.ahk; path 230630 noobyguy; path 250927 dully176 - calibrated cannon path
+campo.CACTUS c rampa canon PERIOD*3 +E +W s100 -E s967 SPACE*2 -W s2600 SPACE*1 s1500 COMMA*3
+campo.CACTUS a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +W a49.5 -W PERIOD*4 +A a13.5 -A
+# gtf-pumpkin.ahk; path 230630 noobyguy
+campo.PUMPKIN c rampa canon +E s100 -E +D +S s950 SPACE*2 s2700 -D s500 -S s600 SPACE*1 COMMA*4 s1500
+campo.PUMPKIN a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +D a3.75 -D +W a38 -W +D +W a18 -D -W +W a10 -W
+# gtf-rose.ahk; path 230630 noobyguy; path 250927 dully176 - calibrated cannon path
+campo.ROSE c rampa canon PERIOD*2 +E +W s100 -E s580 SPACE*2 -W s3050 SPACE*1 s2000
+campo.ROSE a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +D a3.75 -D +W a38 -W COMMA*4 +D a14 -D +W +A a15 -W -A +S a1 -S s200 +D a16 -D +W a49 -W PERIOD*2
+# gtf-mountaintop.ahk; path 230630 noobyguy -added corneralign and tweaked slightly; path 250927 dully176 - removed glider at end of cannon
+campo.MOUNTAIN_TOP c rampa canon +E s100 -E s2800 +W a6 -W +D a1 -D
+campo.MOUNTAIN_TOP a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +D a3.75 -D +W a85 -W +D a45 -D +S a50 -S +D a60 -D +W +A a15.75 -W -A +W a13.5 -W PERIOD*4
+# gtf-pepper.ahk; path 230212 zaappiix
+campo.PEPPER a rampa +SPACE +D s100 -SPACE a2 +W a1.8 -W a30 -D +SPACE s300 -SPACE +D a4 -D +W a5 -W +D a3 -D +SPACE s300 -SPACE +W a6 -W +A +W a2 -A -W +W a8 -W +W +D a11 +SPACE -D s200 -SPACE s1100 +SPACE s200 -SPACE a18 +SPACE s200 -SPACE a20 +D a9 +SPACE s300 -SPACE a1 -W a33 +SPACE s300 -SPACE a4 -D PERIOD*2 +W a9 -W +D a1.5 -D
+# gtf-coconut.ahk; path 230212 zaappiix
+campo.COCONUT a rampa +SPACE +D s100 -SPACE a2 +W a1.8 -W a30 -D +SPACE s300 -SPACE +D a4 -D +W a5 -W +D a3 -D +SPACE s300 -SPACE +W a6 -W +A +W a2 -A -W +W a8 -W +W +D a11 +SPACE -D s200 -SPACE s1100 +SPACE s200 -SPACE a18 -W +A a13.5 -A
+# gtp-pinetree.ahk; path 230212 zaappiix; path 230729 noobyguy; edited by Lorddrak
+maceta.PINE_TREE c rampa canon +E s100 -E +D +S s925 SPACE*2 s5000 -S -D SPACE*1 s1000 PERIOD*3 +W +SPACE s300 -SPACE SPACE*1 s2000 -W COMMA*1 +D a15 -D +W a15 -W +A a3 -A +S a3 -S
+maceta.PINE_TREE a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +W a45 -W +S a3 -S +A a3 -A +A +W a47 -A -W COMMA*2 +D a9 -D +W a9 -W +A a3 -A +S a3 -S
+# gtp-blueflower.ahk; path 230729 noobyguy; edited by Lorddrak
+maceta.BLUE_FLOWER c rampa canon +E s100 -E +A s700 SPACE*2 s4450 -A SPACE*1 s1000 COMMA*2 +A a20 -A +W a20 -W +S a10 -S
+maceta.BLUE_FLOWER a rampa +S +A a88.875 -S -A +A a27 -A s50 COMMA*2 +W a15 -W +A a20 -A +W a20 -W +S a10 -S
+# gtp-bamboo.ahk; path 230729 noobyguy; edit by Lorddrak
+maceta.BAMBOO c rampa canon COMMA*2 +E s100 -E +W s800 SPACE*2 s3000 -W +A s1000 SPACE*1 -A s1000 +A a25 -A +W a30 -W +D a1 -D +S a3 -S
+maceta.BAMBOO a rampa +S +A a67.5 -S -A PERIOD*4 +W a23.5 -W +W +D a31.5 -W -D +D a10 -D PERIOD*2 +W a30 -W +A a15 -A +W a3 -W +D a1 -D +S a3 -S
+# gtp-stump.ahk
+maceta.STUMP c rampa canon +E s100 -E +A s1800 SPACE*2 s2750 -A COMMA*2 +W +A s900 -A s1500 -W SPACE*1 s1000
+maceta.STUMP a rampa +S +A a67.5 -S -A PERIOD*4 +W a30 -W +W +D a20 -W -D PERIOD*2 +W a43.5 -W +D a18 -D +W a6 -W COMMA*2 +W a43 -W +W +D a30 -W -D +D a50 -D +S +A a14 -S -A +A a10 -A PERIOD*2
+# gtp-sunflower.ahk
+maceta.SUNFLOWER a rampa +S a14 -S PERIOD*1 +D a25 -D +W a15 -W +S a9 -S PERIOD*1
+# gtp-dandelion.ahk; edited by Lorddrak
+maceta.DANDELION a rampa PERIOD*1 +S a39 -S COMMA*3 +W a51 -W +D a6 -D +S a9 -S
+# gtp-mushroom.ahk; edited by Lorddrak
+maceta.MUSHROOM a rampa +S +A a36 -S -A PERIOD*4 +W a47 -W +D a23 -D +S +A a3 -S -A
+# gtp-clover.ahk
+maceta.CLOVER c rampa canon +E s100 -E +A +W s525 SPACE*2 s1250 -W s3000 -A SPACE*1 s700 +W +A a20 -W -A +W a3 -W +A a3 -A +D a5 -D +D +W a10 -D -W +S a3 -S
+maceta.CLOVER a rampa +S +A a44.75 -S -A +A a52.5 -A +S +D a2.8 -S -D +S a7.7 -S +A a20.5 -A +W a6.5 -W +W +A a20 -W -A +W a3 -W +A a3 -A +D a5 -D +D +W a10 -D -W +S a3 -S
+# gtp-strawberry.ahk; path 230729 noobyguy; edited by Lorddrak
+maceta.STRAWBERRY c rampa canon +E s100 -E +D +S s750 SPACE*2 s1000 -D -S s800 SPACE*1 PERIOD*2 s2000 +W +D a10 -W -D +D a15 -D +W a15 -W +S +A a3 -S -A
+maceta.STRAWBERRY a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +W +A a7 -W -A +A a30.25 -A +W +A a35 -W -A +S +D a3 -S -D
+# gtp-spider.ahk; path 230729 noobyguy
+maceta.SPIDER c rampa canon +E s100 -E +S s1050 SPACE*2 s300 -S SPACE*1 COMMA*4 s1500 +W a20 -W +W +A a10 -W -A +A a10 -A +S +D a9 -S -D
+maceta.SPIDER a rampa +S +A a67.5 -S -A PERIOD*4 +W a37.5 -W +A +W a38 -A -W +S +D a9 -S -D
+# gtp-pineapple.ahk; path 230212 zaappiix; path 230729 noobyguy: If (HiveBees < 25) && (MoveMethod = "cannon") & walk path; path ferox7274: cannon path
+maceta.PINEAPPLE c rampa canon +E s100 -E s500 PERIOD*4 +D s1000 SPACE*1 s500 SPACE*1 s2900 -D +W +A s1600 SPACE*1 s1000 a14 -W -A +W a10 -W +S +D a7 -S -D
+maceta.PINEAPPLE a rampa +S +A a67.5 -S -A PERIOD*4 +W a30 -W +W +D a20 -W -D PERIOD*2 +W a43.5 -W +D a18 -D +W a6 -W COMMA*2 +W a66 -W +W +A a19 -W -A +S +D a7 -S -D
+# gtp-cactus.ahk; path 230729 noobyguy; edited by Lorddrak
+maceta.CACTUS c rampa canon +E s100 -E +D +S s890 SPACE*2 s2500 -D s1100 -S SPACE*1 COMMA*4 s600 +W +D a20 -W -D +D a15 -D +S a30 -S +A a3 -A
+maceta.CACTUS a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +W a49.5 -W +D a40 -D +S a5 -S +A a3 -A
+# gtp-pumpkin.ahk; path 230729 noobyguy; edited by Lordrak
+maceta.PUMPKIN c rampa canon +E s100 -E +D +S s890 SPACE*2 s2500 -D s1100 -S SPACE*1 COMMA*4 s600 +W a35 -W +D a30 -D +A a3 -A +S a3 -S
+maceta.PUMPKIN a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +D a3.75 -D +W a45 -W +D +W a40 -D -W +D a10 -D +A a3 -A +S a3 -S
+# gtp-rose.ahk; path 230729 noobyguy
+maceta.ROSE c rampa canon +E s100 -E +D s550 SPACE*2 s2500 -D SPACE*1 COMMA*4 s1000 +W a17 -W +D a10 -D +W +D a8 -W -D +W a8 -W +S +A a7 -S -A COMMA*2
+maceta.ROSE a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +D a3.75 -D +W a38 -W COMMA*4 +D a14 -D +W +A a15 -W -A +S a1 -S s200 +D a16 -D +W a49 -W COMMA*4 +D a10 -D +D +W a12 -D -W +S +A a7 -S -A COMMA*2
+# gtp-mountaintop.ahk; path 230729 noobyguy
+maceta.MOUNTAIN_TOP c rampa canon +E s100 -E s2750
+maceta.MOUNTAIN_TOP a rampa +S +A a67.5 -S -A PERIOD*4 +W a31 -W +A a7.8 -A +S a10 -S +D a5 -D +W a1.5 -W +A a60 -A +D a3.75 -D +W a85 -W +D a45 -D +S a50 -S +D a60 -D +A a5 -A +W a7 -W +W +A a9 -W -A +W a16.5 -W PERIOD*4
+# gtp-pepper.ahk; path 230212 zaappiix
+maceta.PEPPER a rampa +SPACE +D s100 -SPACE a2 +W a1.8 -W a30 -D +SPACE s300 -SPACE +D a4 -D +W a5 -W +D a3 -D +SPACE s300 -SPACE +W a6 -W +A +W a2 -A -W +W a8 -W +W +D a11 +SPACE -D s200 -SPACE s1100 +SPACE s200 -SPACE a18 +SPACE s200 -SPACE a20 +D a9 +SPACE s300 -SPACE a1 -W a33 +SPACE s300 -SPACE a6 PERIOD*2 +W a30 -W -D +W a10 -W +S +A a10 -S -A +S a4 -S
+# gtp-coconut.ahk; path 230212 zaappiix
+maceta.COCONUT a rampa +SPACE +D s100 -SPACE a2 +W a1.8 -W a30 -D +SPACE s300 -SPACE +D a4 -D +W a5 -W +D a3 -D +SPACE s300 -SPACE +W a5 -W +A +W a2 -A -W +W a8 -W +W +D a11 +SPACE -D s200 -SPACE s1100 +SPACE s200 -SPACE a18 -W +A a7 -A
+# gtc-clock.ahk
+recoger.WEALTH_CLOCK c rampa canon +E s100 -E +W +A s1500 SPACE*2 s8000 -W -A +S a15 -S +D a3.5 -D +D +S a2 -D -S +S a1 -S
+recoger.WEALTH_CLOCK a rampa +S +A a44.75 -S -A +A a28 -A +S a10 -S +A a6 -A +S +A a12 -S -A s500 +D a1.5 -D +W a12.2 -W +A a14 -A +D +S a1.5 -D -S +S a15 -S +A a7.5 -A s500 +D a1.75 -D +W a4 -W +A a22.5 -A COMMA*2 +W a40 -W +S a1 -S +D a20 -D +W a5 -W +A a16 -A +W a15 -W
+# gtb-blue.ahk; path 230630 noobyguy
+recoger.BLUE_BOOSTER c rampa canon +E s100 -E +A s700 SPACE*2 s4450 -A SPACE*1 s1000 COMMA*2 +S +A a4 -S -A +W +A a8 -W -A +W a6 -W +S a5 -S +D a8 -D +W a30 -W +SPACE s100 -SPACE +W a6 -W +D a5 -D +D +S a9 -D -S +D a4 -D +A a2 -A +S a21 -S +W +A a3.4 -W -A +A a16 -A
+recoger.BLUE_BOOSTER a rampa +S +A a88.875 -S -A +A a27 -A s50 COMMA*2 +W a50 -W +SPACE s100 -SPACE +W a6 -W +D a5 -D +D +S a9 -D -S +D a4 -D +A a2 -A +S a21 -S +W +A a3.4 -W -A +A a16 -A
+# gtc-honeydis.ahk
+recoger.HONEY a +W a1 -W +A a74.4-9.2h -A +S +D a2 -S -D +S a2 -S
+# gtc-treatdis.ahk; path 230630 noobyguy - walk updated
+recoger.TREAT c rampa canon +E s100 -E +A s1810 SPACE*2 s1925 -A SPACE*1 PERIOD*4 s1500
+recoger.TREAT a rampa +S +A a67.5 -S -A PERIOD*4 +W a30 -W +W +D a20 -W -D PERIOD*2 +W a43.5 -W +D a16 -D +W s200 +SPACE s100 -SPACE s800 -W COMMA*2 +W a29.25 -W +W +A a17 -W -A +W a3 -W
+# gtc-blueberrydis.ahk; path 230629 noobyguy
+recoger.BLUEBERRY c rampa canon +E s100 -E +A s700 SPACE*2 s4450 -A SPACE*1 s1000 COMMA*2 +A a10 -A +D a8 -D +W a10 -W PERIOD*1 s100 +W a1.6 -W +SPACE s300 -SPACE SPACE*1 s1300
+recoger.BLUEBERRY a rampa +S +A a88.875 -S -A +A a27 -A s50 COMMA*2 s50 +W a30 -W +W +D a11.5 -W -D +D a2 -D
+# gtc-strawberrydis.ahk; dual path 230629 noobyguy
+recoger.STRAWBERRY c rampa +SPACE +D s100 -SPACE a2 +W a1.8 -W a30 -D +SPACE s300 -SPACE +D a6 -D s500 PERIOD*2 +SPACE s100 -SPACE +W a3 -W s1000 +SPACE +D s100 -SPACE s300 SPACE*1 -D s1000 +S +D a7.5 -S -D
+recoger.STRAWBERRY a rampa +S +A a67.5 -S -A PERIOD*4 +W a31.5 -W +A a9 -A +S a9 -S +A a58.5 -A +W a49.5 -W +A a20.25 -A PERIOD*4 +W a60.75 -W PERIOD*2 +S a9 -S +S +D a15.75 -S -D +A a30 -A +W a36 -W +A a28 -A +D a5 -D +S a3.5 -S +A a23.5 -A +S a3 -S +D a10 -D +A a3 -A +S a8 -S
+# gtc-coconutdis.ahk; paths 230629 noobyguy
+recoger.COCONUT a rampa +SPACE +D s100 -SPACE a2 +W a1.8 -W a30 -D +SPACE s300 -SPACE +D a4 -D +W a5 -W +D a3 -D +SPACE s300 -SPACE +W a6 -W +A +W a2 -A -W +W a8 -W +W +D a11 +SPACE -D s200 -SPACE s1100 +SPACE s200 -SPACE a4 -W COMMA*1 +W a30 -W s100 PERIOD*1 +A a15.7 -A +W a8 -W
+# gtc-antpass.ahk
+recoger.ANT_PASS a +W a3 -W +A a52 -A +W a3 -W +W +SPACE s300 -SPACE +D a5 -D +SPACE s300 -SPACE -W s500 +W a2 -W +D a15 -D +W +D a6 -W -D +W a7 -W +S +A a5 -S -A +W a23 -W +A a12 -A +A +W a8 -A -W +W a10 -W +D a5 -D +W +D a25 -W -D +A a25 -A +S a17 -S
+# gtc-robopass.ahk; path 230629 noobyguy | 230909 reverted cannon path -noobyguy
+recoger.ROBO_PASS c rampa canon +E s100 -E +A +S s1400 SPACE*2 s1100 -A s650 -S SPACE*1 PERIOD*4 s1500 +D +W a4 -D -W +W a23 -W +A a9 -A +W a3 -W +A a8 -A +D a2 -D +W a13 -W COMMA*2 +W a1.5 -W +SPACE s100 -SPACE +W a8.5 -W +A a3 -A +W a20 -W s500
+recoger.ROBO_PASS a rampa +S +A a67.5 -S -A PERIOD*4 +W a31.5 -W +A a9 -A +S a9 -S +A a58.5 -A +W a49.5 -W +A a3.375 -A +W a36 -W +D a54 -D +S a54 -S +D a58.5 -D +A a3 -A +W a57 -W +A a16 -A +W a3 -W +A a8 -A +D a2 -D +W a13 -W COMMA*2 +W a1.5 -W +SPACE s100 -SPACE +W a8.5 -W +A a3 -A +W a20 -W s500
+# gtc-royaljellydis.ahk
+recoger.ROYAL_JELLY c rampa canon +E s100 -E +A s750 SPACE*2 s2250 +W s1000 -A s1000 -W s2000 +W a13 -W
+# gtb-red.ahk; path 230629 noobyguy
+recoger.RED_BOOSTER c rampa +SPACE +D s100 -SPACE a2 +W a1.8 -W a30 +SPACE s300 -SPACE +W a4 -W a3 -D PERIOD*2 +SPACE s100 -SPACE +W a3 -W s1000 +SPACE +D s100 -SPACE s300 SPACE*1 -D s1000 +W +D a8 -W -D +W a1 -W +D a6.75 -D s1000 PERIOD*4 s100 +W a9 -W +W +A a3 -W -A +W +D a5 -W -D
+recoger.RED_BOOSTER a rampa +S +A a67.5 -S -A PERIOD*4 +W a31.5 -W +A a9 -A +S a9 -S +A a58.5 -A +W a49.5 -W +A a20.25 -A PERIOD*4 +W a60.75 -W PERIOD*2 +S a9 -S +S +D a15.75 -S -D +A a29.7 -A +W a11.25 -W +A a13.5 -A
+# gtb-mountain.ahk
+recoger.WHITE_BOOSTER c rampa canon +E s100 -E s3000 +D a40.5 -D
+recoger.WHITE_BOOSTER a rampa +S +A a67.5 -S -A PERIOD*4 +W a31.5 -W +A a9 -A +S a9 -S +A a58.5 -A +W a49.5 -W +A a3.375 -A +W a36 -W +D a54 -D +S a54 -S +D a58.5 -D +W +A a15.75 -W -A +W a13.5 -W PERIOD*4 +D a27 -D +S a18 -S +D a27 -D
+# natro_macro.ahk: slotMove. De la entrada a cada colmena, mirando hacia ellas
+hueco.1 a +D a4 -D +D +W a20 -D -W
+hueco.2 a +W +D a13 -W -D +W a6 -W
+hueco.3 a +W a20 -W +S a4 -S
+hueco.4 a +A +W a13 -A -W +W a6 -W
+hueco.5 a +A a4 -A +A +W a20 -A -W
+hueco.6 a +A +W a12 -A -W +A a13 -A +A +W a10 -A -W

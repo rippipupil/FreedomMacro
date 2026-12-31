@@ -99,7 +99,7 @@ public class CoreTest {
         d.set("campo", "BASURA");
         d.set("velocidad", "abc");
         assertEquals(Field.PINE_TREE, d.field());
-        assertEquals(28, d.speed());
+        assertEquals(28, d.speed(), 0);
         assertTrue(f.delete());
     }
 

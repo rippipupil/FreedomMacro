@@ -60,9 +60,12 @@ public final class Walker {
         clock.sleep(60);
     }
 
+    /** Olvida los errores acumulados: se está en un sitio conocido. */
+    void restart() { owedX = owedY = 0; }
+
     /** Se guía por la hora de inicio, para que los pequeños retrasos no se acumulen. */
     public void play(Route r) throws IOException, InterruptedException {
-        owedX = owedY = 0;   // toda ruta empieza en un sitio conocido
+        restart();
         long at = clock.now();
         for (Route.Event e : r.events) {
             at += e.wait;

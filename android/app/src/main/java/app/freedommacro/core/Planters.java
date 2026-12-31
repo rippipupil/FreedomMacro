@@ -26,6 +26,9 @@ public final class Planters {
         try { return s.isEmpty() ? null : Field.valueOf(s); } catch (IllegalArgumentException e) { return null; }
     }
 
+    /** Por dónde se fue a plantarla. Las de la 0.2, que no lo guardaba, se plantaron siempre por la ruta grabada del campo. */
+    public String routeTo(int slot) { return c.get("maceta." + slot + ".ruta", planted(slot).route()); }
+
     public long readyAt(int slot) { return c.time("maceta." + slot + ".lista"); }
 
     public int harvestDue(long now) {
@@ -44,7 +47,7 @@ public final class Planters {
         return Math.max(0, at - (now - c.time("nectar." + n + ".hora")) / (double) HOUR / 24 * 100);
     }
 
-    /** El mejor campo para esa maceta entre los que tienen ruta grabada, o null. */
+    /** El mejor campo para esa maceta entre los que se puede llegar, o null. */
     public Field choose(PlanterType type, long now) {
         List<Field> busy = new ArrayList<>();
         double[] coming = new double[Nectar.values().length];   // lo que darán las que ya están creciendo
@@ -57,7 +60,7 @@ public final class Planters {
         Field best = null;
         double bestScore = Double.NEGATIVE_INFINITY;
         for (Field f : Field.values()) {
-            if (busy.contains(f) || c.route(f.route()) == null) continue;
+            if (busy.contains(f) || f.bees > c.bees() || !c.reachable(c.planterRoute(f))) continue;
             double missing = c.target(f.nectar) - nectar(f.nectar, now) - coming[f.nectar.ordinal()];
             double score = missing * type.multiplier(f.nectar);
             long since = now - c.time("cosecha." + f);
@@ -71,6 +74,7 @@ public final class Planters {
 
     public void onPlanted(int slot, Field f, long now) {
         c.set("maceta." + slot + ".campo", f);
+        c.set("maceta." + slot + ".ruta", c.planterRoute(f));
         c.set("maceta." + slot + ".lista", now + Math.round(type(slot).hours * HOUR * 1.05));
     }
 
@@ -90,5 +94,5 @@ public final class Planters {
     public void postponePlanting(int slot, long until) { c.set("maceta." + slot + ".espera", until); }
 
     /** El hueco vuelve a estar libre (también desde los ajustes, si se recoge la maceta a mano). */
-    public void forget(int slot) { c.set("maceta." + slot + ".campo", null); c.set("maceta." + slot + ".lista", null); }
+    public void forget(int slot) { for (String k : new String[]{"campo", "lista", "ruta"}) c.set("maceta." + slot + "." + k, null); }
 }
